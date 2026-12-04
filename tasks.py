@@ -1,9 +1,16 @@
 """Complete the four original visualization tasks. Keep plotting separate from fitting."""
+from matplotlib import pyplot as plt
+
 
 # Task #1, slides 43–46 — 2D decision regions
 def plot_regions(ax, xx, yy, region, X, y):
     # TODO A: contourf for predicted labels, scatter for measured labels, axis units.
-    raise NotImplementedError("TODO A: 2D decision regions")
+
+    ax.contourf(xx, yy, region, levels=[-0.5, 0.5, 1.5, 2.5], colors=["#f9d7b8", "#bfe3c8", "#bfcdf0"])#模型预测值铺色
+    #  ”f9d7b8“:浅橙  "#bfe3c8":浅绿,  "bfcdf0":"浅蓝"
+
+    ax.scatter(X[:,0],X[:,1],c=y,cmap="Set1",edgecolor="k", zorder=3,s=25)  #描150朵花，颜色根据品种来定
+
 
 
 # Task #1, slides 47–49 — probability maps for each classifier
