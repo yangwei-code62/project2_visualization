@@ -41,10 +41,19 @@ def plot_probabilities(axes, xx, yy, probabilities, class_names):
 
 # Task #2, slides 50–52 — binary decision plane
 def plot_boundary_3d(ax, model, X, y):
-    # TODO C: observed points + linear binary 0.5 boundary plane.
-    # The supplied binary model is fitted in raw feature units.
-    raise NotImplementedError("TODO C: 3D decision boundary")
 
+    w=model.coef_[0]
+    b=model.intercept_[0]
+    x2=np.linspace(X[:,0].min(),X[:,0].max(),10)
+    x3=np.linspace(X[:,1].min(),X[:,1].max(),10)
+    x2g,x3g=np.meshgrid(x2,x3)
+    x4g=-(w[0]*x2g+w[1]*x3g+b)/w[2]
+    ax.plot_surface(x2g,x3g,x4g,color="#9aa5b1",alpha=0.35,linewidth=0.4,edgecolor="#6b7785")
+
+    ax.scatter(X[:,0],X[:,1],X[:,2],**Point_style,c=[col[k] for k in y ])
+    ax.set_xlabel("x$_2$ · sepal width(cm)")
+    ax.set_ylabel("x$_3$ · petal length(cm)")
+    ax.set_zlabel("x$_4$ · petal width(cm)")
 
 # Task #3, slide 53 — probabilities in 3D
 def plot_probability_3d(ax, model, X, y):
