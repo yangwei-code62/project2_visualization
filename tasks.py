@@ -1,5 +1,6 @@
 """Complete the four original visualization tasks. Keep plotting separate from fitting."""
 from matplotlib import pyplot as plt
+import numpy as np
 Region_style=dict(levels=[-0.5,0.5,1.5,2.5],colors=["#f9d7b8", "#bfe3c8", "#bfcdf0"],alpha=.8,zorder=1)
 Point_style=dict(s=25,edgecolor="k",linewidth=0.35,zorder=3)
 col=["#c8863c","#4a9c6d","#5b7fc7"]
@@ -19,13 +20,20 @@ def plot_regions(ax, xx, yy, region, X, y):
     ax.set_xlabel("x$_3$ · petal length(cm)")
     ax.set_ylabel("x$_4$ · petal width(cm)")
 
+m=dict(levels=np.linspace(0,1,11),cmap="viridis",vmin=0,vmax=1)
+
+
 # Task #1, slides 47–49 — probability maps for each classifier
 def plot_probabilities(axes, xx, yy, probabilities, class_names):
 
-    #TODO B: one panel per class, same 0..1 levels and meaningful colorbars.
+    for k,ax in enumerate(axes):
+        p_k=probabilities[:,:,k]
+        cf=ax.contourf(xx, yy, p_k,**m)
+        ax.set_title(class_names[k])
+        ax.figure.colorbar(cf, ax=ax,label="Probability")
 
 
-    
+
 
 
 
