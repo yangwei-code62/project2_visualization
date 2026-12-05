@@ -29,9 +29,9 @@ m=dict(levels=np.linspace(0,1,11),cmap="viridis",vmin=0,vmax=1)
 def plot_probabilities(axes, xx, yy, probabilities, class_names):
 
     for k,ax in enumerate(axes):
-        p_k=probabilities[:,:,k]
-        cf=ax.contourf(xx, yy, p_k,**m)
-        ax.set_title(class_names[k])
+        p_k=probabilities[:,:,k] #取每个点第k个品种的概率
+        cf=ax.contourf(xx, yy, p_k,**m) #根据底色回传方便生成colorbar
+        ax.set_title(class_names[k])  #设置每个品种标题
         ax.figure.colorbar(cf, ax=ax,label="Probability")
 
 
