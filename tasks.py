@@ -42,15 +42,18 @@ def plot_probabilities(axes, xx, yy, probabilities, class_names):
 # Task #2, slides 50–52 — binary decision plane
 def plot_boundary_3d(ax, model, X, y):
 
-    w=model.coef_[0]
-    b=model.intercept_[0]
+    w=model.coef_[0]   #系数
+    b=model.intercept_[0]  #截距
     x2=np.linspace(X[:,0].min(),X[:,0].max(),10)
     x3=np.linspace(X[:,1].min(),X[:,1].max(),10)
-    x2g,x3g=np.meshgrid(x2,x3)
-    x4g=-(w[0]*x2g+w[1]*x3g+b)/w[2]
+    x2g,x3g=np.meshgrid(x2,x3)  #生成网格10*10
+    x4g=-(w[0]*x2g+w[1]*x3g+b)/w[2]  #已知x2，x3，求解x4，落在平面上
     ax.plot_surface(x2g,x3g,x4g,color="#9aa5b1",alpha=0.35,linewidth=0.4,edgecolor="#6b7785")
 
-    ax.scatter(X[:,0],X[:,1],X[:,2],**Point_style,c=[col[k] for k in y ])
+    ax.scatter(X[y == 1, 0], X[y == 1, 1], X[y == 1, 2], c=col[1], label="Versicolor (measured)", **Point_style)
+    ax.scatter(X[y == 2, 0], X[y == 2, 1], X[y == 2, 2], c=col[2], label="Virginica (measured)", **Point_style)
+    ax.legend(frameon=False, loc="upper right")
+
     ax.set_xlabel("x$_2$ · sepal width(cm)")
     ax.set_ylabel("x$_3$ · petal length(cm)")
     ax.set_zlabel("x$_4$ · petal width(cm)")
