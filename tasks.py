@@ -21,10 +21,11 @@ def plot_regions(ax, xx, yy, region, X, y):
 
 # Task #1, slides 47–49 — probability maps for each classifier
 def plot_probabilities(axes, xx, yy, probabilities, class_names):
-    # TODO B: one panel per class, same 0..1 levels and meaningful colorbars.
-    ax=axes[0]
-    p0=probabilities[:,:,0]  # p0.shape=[120,160]  p0+p1+p2=1
-    ax.contourf(xx,yy,p0)
+
+    #TODO B: one panel per class, same 0..1 levels and meaningful colorbars.
+
+
+    
 
 
 
