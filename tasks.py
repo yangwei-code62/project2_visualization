@@ -62,7 +62,22 @@ def plot_boundary_3d(ax, model, X, y):
 def plot_probability_3d(ax, model, X, y):
     # TODO D: sample a 3D grid and show a class probability with a fixed scale.
     # Supplement the volume with slices if helpful. Label all three features.
-    raise NotImplementedError("TODO D: 3D probability view")
+# 选取1815=11*15*11个点
+    n=11
+    x2=np.linspace(X[:,0].min(),X[:,0].max(),n)
+    x3=np.linspace(X[:,1].min(),X[:,1].max(),15)
+    x4=np.linspace(X[:,0].min(),X[:,0].max(),n)
+    xg2,xg3,xg4=np.meshgrid(x2,x3,x4,indexing="ij")
+    probs=np.c_[xg2.ravel(),xg3.ravel(),xg4.ravel()]
+    q=model.predict_proba(probs)[:,1]  #每一个点是“virginica”的概率
+    sc=ax.scatter(probs[:,0],probs[:,1],probs[:,2],c=q,cmap="coolwarm",vmin=0,vmax=1,s=15,alpha=0.75)
+
+    ax.set_xlabel("x$_2$ · sepal width(cm)")
+    ax.set_ylabel("x$_3$ · petal length(cm)")
+    ax.set_zlabel("x$_4$ · petal width(cm)")
+    #设置colorbar
+    ax.figure.colorbar(sc,ax=ax,label="P(virginica)", pad=0.14, shrink=0.75)
+    ax.set_title("P(virginica) over feature space")
 
 
 # Task #4, slides 54–57 — optional hook for a saved-state extension
