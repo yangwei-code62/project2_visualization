@@ -1,22 +1,33 @@
 """Complete the four original visualization tasks. Keep plotting separate from fitting."""
 from matplotlib import pyplot as plt
-
-
+Region_style=dict(levels=[-0.5,0.5,1.5,2.5],colors=["#f9d7b8", "#bfe3c8", "#bfcdf0"],alpha=.8,zorder=1)
+Point_style=dict(s=25,edgecolor="k",linewidth=0.35,zorder=3)
+col=["#c8863c","#4a9c6d","#5b7fc7"]
 # Task #1, slides 43–46 — 2D decision regions
 def plot_regions(ax, xx, yy, region, X, y):
     # TODO A: contourf for predicted labels, scatter for measured labels, axis units.
 
-    ax.contourf(xx, yy, region, levels=[-0.5, 0.5, 1.5, 2.5], colors=["#f9d7b8", "#bfe3c8", "#bfcdf0"])#模型预测值铺色
-    #  ”f9d7b8“:浅橙  "#bfe3c8":浅绿,  "bfcdf0":"浅蓝"
-
-    ax.scatter(X[:,0],X[:,1],c=y,cmap="Set1",edgecolor="k", zorder=3,s=25)  #描150朵花，颜色根据品种来定
+    ax.contourf(xx, yy, region,**Region_style)
 
 
+    ax.scatter(X[:,0],X[:,1],c=[col[k]  for k in y],**Point_style)  #描150朵花，颜色根据品种来定,选择与contourf阶段相近的颜色，方便比较
+
+
+    #添加坐标轴范围标签
+    ax.set_xlim(xx.min(), xx.max())
+    ax.set_ylim(yy.min(), yy.max())
+    ax.set_xlabel("x$_3$ · petal length(cm)")
+    ax.set_ylabel("x$_4$ · petal width(cm)")
 
 # Task #1, slides 47–49 — probability maps for each classifier
 def plot_probabilities(axes, xx, yy, probabilities, class_names):
     # TODO B: one panel per class, same 0..1 levels and meaningful colorbars.
-    raise NotImplementedError("TODO B: class probability maps")
+    ax=axes[0]
+    p0=probabilities[:,:,0]  # p0.shape=[120,160]  p0+p1+p2=1
+    ax.contourf(xx,yy,p0)
+
+
+
 
 
 # Task #2, slides 50–52 — binary decision plane
