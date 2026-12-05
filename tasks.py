@@ -11,8 +11,10 @@ def plot_regions(ax, xx, yy, region, X, y):
     ax.contourf(xx, yy, region,**Region_style)
 
 
-    ax.scatter(X[:,0],X[:,1],c=[col[k]  for k in y],**Point_style)  #描150朵花，颜色根据品种来定,选择与contourf阶段相近的颜色，方便比较
-
+    ax.scatter(X[y==0,0],X[y==0,1],c=col[0],label="setosa",**Point_style)  #描150朵花，颜色根据品种来定,选择与contourf阶段相近的颜色，方便比较
+    ax.scatter(X[y == 1, 0], X[y == 1, 1], c=col[1], label="versicolor", **Point_style)
+    ax.scatter(X[y == 2, 0], X[y == 2, 1], c=col[2], label="virginica", **Point_style)
+    ax.legend(frameon=False, loc="lower right")
 
     #添加坐标轴范围标签
     ax.set_xlim(xx.min(), xx.max())
@@ -83,4 +85,9 @@ def plot_probability_3d(ax, model, X, y):
 # Task #4, slides 54–57 — optional hook for a saved-state extension
 def draw_frame(ax, state, grid, shape, X, y):
     # Optional Task 4 extension: use a saved (W,b) pair, without retraining.
-    raise NotImplementedError("Optional TODO: learning animation")
+    w,b,e=state  #当前状态，第几轮
+    xx,yy=np.meshgrid(np.linspace(.6,7.3,shape[1]),np.linspace(-.1,2.8,shape[0]))
+    ax.clear()  #清屏
+    region=(grid @ w + b).argmax(1).reshape(xx.shape)
+    plot_regions(ax,xx,yy,region,X,y) #画图
+    ax.set_title(f"epoch {e}")  #展示第几轮
